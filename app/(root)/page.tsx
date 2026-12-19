@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useMemo } from "react";
+import Image from "next/image";
+import React, { useRef, useEffect, useState, useMemo } from "react"; // Tambahkan import React
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -11,27 +12,103 @@ import {
   faWandMagicSparkles,
   faDatabase,
 } from "@fortawesome/free-solid-svg-icons";
-import {
-  faInstagram,
-  faTiktok,
-  faGithub,
-  faLinkedin,
-} from "@fortawesome/free-brands-svg-icons";
 
-import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
-import { Pagination, Autoplay } from "swiper/modules";
 
 import { projects, getRandomProjects } from "@/data/project_data";
 import type { Project } from "@/types/project";
 import ProjectCard from "@/components/ProjectCard";
 import Jumbotron from "@/components/Jumbotron";
 
+// Opsional: Buat interface untuk Tech Stack agar lebih rapi (TypeScript Practice)
+interface TechStack {
+  name: string;
+  src: string;
+  rounded: boolean;
+}
+
 export default function Home() {
+  // CAROUSEL INFINITY
+  const scrollRef = useRef<HTMLDivElement>(null); // Tambahkan type HTMLDivElement
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [startX, setStartX] = useState<number>(0);
+  const [scrollLeft, setScrollLeft] = useState<number>(0);
+
+  // Data array
+  const techStacks: TechStack[] = [
+    { name: "HTML", src: "/images/socmed/html.png", rounded: false },
+    { name: "CSS", src: "/images/socmed/css.png", rounded: false },
+    { name: "Bootstrap", src: "/images/socmed/bootstrap.png", rounded: true },
+    {
+      name: "Tailwind CSS",
+      src: "/images/socmed/tailwind-css.png",
+      rounded: true,
+    },
+    { name: "JavaScript", src: "/images/socmed/javascript.png", rounded: true },
+    { name: "React.js", src: "/images/socmed/react.png", rounded: true },
+    { name: "Next.js", src: "/images/socmed/next-js.png", rounded: true },
+    { name: "Express.js", src: "/images/socmed/express-js.png", rounded: true },
+    { name: "Node.js", src: "/images/socmed/node-js.png", rounded: true },
+    { name: "PHP", src: "/images/socmed/php.png", rounded: true },
+    { name: "Python", src: "/images/socmed/python.png", rounded: true },
+    { name: "Django", src: "/images/socmed/django.png", rounded: true },
+  ];
+
+  // Efek auto-scroll tanpa henti
+  useEffect(() => {
+    const el = scrollRef.current;
+    let animationId: number; // Tambahkan type number
+
+    const scroll = () => {
+      // Hanya berjalan jika mouse TIDAK sedang ditekan (isDragging = false)
+      if (el && !isDragging) {
+        el.scrollLeft += 1;
+        if (el.scrollLeft >= el.scrollWidth / 2) {
+          el.scrollLeft = 0;
+        }
+      }
+      animationId = requestAnimationFrame(scroll);
+    };
+
+    animationId = requestAnimationFrame(scroll);
+    return () => cancelAnimationFrame(animationId);
+  }, [isDragging]); // Hapus isPaused dari dependency array
+
+  // Handler untuk Mouse/Pointer Dragging dengan Type Support
+  const handleDragStart = (
+    e: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>,
+  ) => {
+    if (!scrollRef.current) return;
+
+    setIsDragging(true);
+
+    // Pengecekan aman untuk MouseEvent vs TouchEvent
+    const pageX = "touches" in e ? e.touches[0].pageX : e.pageX;
+    setStartX(pageX - scrollRef.current.offsetLeft);
+    setScrollLeft(scrollRef.current.scrollLeft);
+  };
+
+  const handleDragMove = (
+    e: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>,
+  ) => {
+    if (!isDragging || !scrollRef.current) return;
+    e.preventDefault();
+
+    const pageX = "touches" in e ? e.touches[0].pageX : e.pageX;
+    const x = pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 2;
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const handleDragEnd = () => {
+    setIsDragging(false);
+  };
+
+  // RANDOM PROJECTS
   const [randomProjects, setRandomProjects] = useState<Project[]>([]);
-  const [projectLoading, setProjectLoading] = useState(true);
+  const [projectLoading, setProjectLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const initializeRandomProjects = () => {
@@ -58,96 +135,57 @@ export default function Home() {
       <main>
         {/* ABOUT ME */}
         <section>
-          <article className="flex sm:flex-row flex-col md:gap-6 sm:gap-4 gap-2 w-full">
-            <Swiper
-              className="w-full sm:w-[500px] h-[350px] text-white m-0!"
-              spaceBetween={0}
-              slidesPerView={1}
-              navigation={false}
-              pagination={{ clickable: true }}
-              scrollbar={{ draggable: true }}
-              loop={true}
-              autoplay={{ delay: 3000 }}
-              modules={[Autoplay, Pagination]}
-            >
-              <SwiperSlide className="bg-[url('/images/service.jpg')] bg-cover bg-center rounded-sm">
-                <div className="flex flex-col justify-end sm:gap-y-2 gap-y-1.5 h-full bg-secondary/30 md:px-10 sm:px-8 px-6 md:pb-8 pb-6 rounded-sm">
-                  <span className="w-fit bg-accent md:text-xl sm:text-lg text-base py-1 px-2 rounded-xs">
-                    Tech Services
-                  </span>
-                  <p className="text-justify md:text-base sm:text-sm text-xs">
-                    My comprehensive range of services includes exceptional
-                    website development, innovative web application development,
-                    and much more. Let me assist you in overcoming your tech
-                    obstacles and achieving your goals.
-                  </p>
-                </div>
-              </SwiperSlide>
-              <SwiperSlide className="bg-[url('/images/information.jfif')] bg-cover bg-center rounded-sm">
-                <div className="flex flex-col justify-end sm:gap-y-2 gap-y-1.5 h-full bg-secondary/30 md:px-10 sm:px-8 px-6 md:pb-8 pb-6 rounded-sm">
-                  <span className="w-fit bg-accent md:text-xl sm:text-lg text-base py-1 px-2 rounded-xs">
-                    Information about Technology
-                  </span>
-                  <p className="text-justify md:text-base sm:text-sm text-xs">
-                    I consistently share valuable insights on coding and
-                    programming for educational purposes across my social media
-                    platforms, including Instagram and TikTok. Don’t miss
-                    out—check me out today!
-                  </p>
-                </div>
-              </SwiperSlide>
-            </Swiper>
-            <aside className="flex flex-col justify-between sm:w-1/2 w-full">
-              <div>
-                <h2>Why This Website Is Made?</h2>
-                <p className="md:text-base sm:text-sm text-xs text-justify">
-                  My motivation to create this website is for empowering others
-                  through technology. I envisioned a company dedicated to the
-                  coding sector, helping individuals develop their websites,
-                  create mobile apps, and explore countless possibilities.
-                </p>
-                <Link href="/work" className="main-btn">
-                  See My Work<i className="fa-solid fa-angle-right"></i>
-                </Link>
+          <article>
+            <span className="text-5xl text-justify">
+              Hi! I&apos;m Naufal, a <b>full-stack web developer</b> passionate
+              about coding. I specialize in <b>creating minimalist designs</b>{" "}
+              using
+              <i> frameworks</i> and <i>libraries</i>. I love crafting{" "}
+              <b>user-friendly websites</b> that showcase my work and connect
+              with others. Thank you for visiting my portfolio!
+            </span>
+            <div className="w-full overflow-hidden mt-8">
+              <div
+                ref={scrollRef}
+                className="flex gap-4 overflow-x-hidden cursor-grab active:cursor-grabbing no-scrollbar w-full select-none py-4"
+                onMouseDown={handleDragStart}
+                onMouseMove={handleDragMove}
+                onMouseUp={handleDragEnd}
+                onMouseLeave={handleDragEnd}
+                onTouchStart={handleDragStart}
+                onTouchMove={handleDragMove}
+                onTouchEnd={handleDragEnd}
+                // Hapus onClick={handleClick} karena logika pause sekarang ikut Drag (tekan tahan)
+              >
+                {[...techStacks, ...techStacks].map((tech, index) => (
+                  <div
+                    key={index}
+                    className="flex shrink-0 flex-col justify-center items-center h-[141.66px] w-[141.66px] shadow-sm rounded-[10px] bg-white border border-gray-100"
+                  >
+                    <Image
+                      src={tech.src}
+                      alt={tech.name}
+                      width={100}
+                      height={100}
+                      draggable={false}
+                      className={`pointer-events-none ${
+                        tech.rounded ? "rounded-full" : ""
+                      }`}
+                    />
+                    <span className="font-medium mt-2 pointer-events-none">
+                      {tech.name}
+                    </span>
+                  </div>
+                ))}
               </div>
-              <div className="grid grid-cols-4 gap-2 justify-between w-full lg:mt-auto md:mt-8 sm:mt-6 mt-4">
-                <Link
-                  href="https://www.instagram.com/2econd.code/"
-                  target="_blank"
-                  className="flex justify-center items-center text-accent md:text-xl sm:text-lg text-base"
-                >
-                  <FontAwesomeIcon icon={faInstagram} />
-                </Link>
-                <Link
-                  href="https://www.tiktok.com/@2econd.code"
-                  target="_blank"
-                  className="flex justify-center items-center text-accent md:text-xl sm:text-lg text-base"
-                >
-                  <FontAwesomeIcon icon={faTiktok} />
-                </Link>
-                <Link
-                  href="https://github.com/nauffal-rizky"
-                  target="_blank"
-                  className="flex justify-center items-center text-accent md:text-xl sm:text-lg text-base"
-                >
-                  <FontAwesomeIcon icon={faGithub} />
-                </Link>
-                <Link
-                  href="https://www.linkedin.com/in/naufal-nur-rizky-612449364/"
-                  target="_blank"
-                  className="flex justify-center items-center text-accent md:text-xl sm:text-lg text-base"
-                >
-                  <FontAwesomeIcon icon={faLinkedin} />
-                </Link>
-              </div>
-            </aside>
+            </div>
           </article>
         </section>
 
         {/* MY WORKS */}
         <section>
           <article>
-            <h1>My Works</h1>
+            <h1>My Projects</h1>
 
             {/* PROJECTS */}
             {projectLoading ? (

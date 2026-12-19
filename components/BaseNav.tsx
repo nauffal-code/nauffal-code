@@ -13,6 +13,14 @@ export default function BaseNav() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // NAVLINKS
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/experience", label: "Experiences" },
+    { href: "/projects", label: "Projects" },
+    { href: "/contact", label: "Contact Me" },
+  ];
+
   /* RESPONSIVE SCREEN SIZE IMAGE SOURCE INCLUDING DARK AND LIGHT THEME */
   const [iconImg, setIconImg] = useState("");
   useEffect(() => {
@@ -51,34 +59,31 @@ export default function BaseNav() {
     >
       <Link href="/" className="flex items-center">
         <Image
-          className="md:w-[150px]! md:h-[30px]! sm:w-[120px]! sm:h-[30px]! w-[45px]!
-      h-[45px]! object-cover"
+          className={`md:w-[160px]!
+            md:h-[40px]!
+            sm:w-[130px]!
+            sm:h-[40px]! 
+            w-[55px]!
+            h-[55px]!
+            object-cover`}
           src={iconImg}
           alt="logo"
           width={100}
           height={100}
         />
       </Link>
-      <div className="flex items-center md:gap-4 sm:gap-3 gap-2">
-        <Link
-          href="/about"
-          className={
-            isScrolled
-              ? `underline-hover after:border-b-white text-xs sm:text-base`
-              : `underline-hover after:border-b-black text-xs sm:text-base`
-          }
-        >
-          About Me
-        </Link>
-        <Link href="/work" className="underline-hover text-xs sm:text-base">
-          My Works
-        </Link>
-        <Link href="/service" className="underline-hover text-xs sm:text-base">
-          My Services
-        </Link>
-        <Link href="/contact" className="underline-hover text-xs sm:text-base">
-          Contact Me
-        </Link>
+      <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+        {navLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={`underline-hover text-sm md:text-lg sm:text-base ${
+              isScrolled ? "after:border-b-white" : "after:border-b-black"
+            }`}
+          >
+            {link.label}
+          </Link>
+        ))}
       </div>
     </nav>
   );

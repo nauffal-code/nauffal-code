@@ -10,7 +10,7 @@ import GameManual from "@/components/snakeGame/GameManual";
 import GameOverAlert from "@/components/snakeGame/GameOverAlert";
 import MobileControls from "@/components/snakeGame/MobileControls";
 import PauseNav from "@/components/snakeGame/PauseNav";
-import CloseGame from "@/components/CloseGame";
+import CloseApp from "@/components/CloseApp";
 
 export default function HomePage() {
   const [screen, setScreen] = useState<GameScreen>("main-menu");
@@ -51,7 +51,7 @@ export default function HomePage() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,theme(colors.sky.200/30),transparent_60%),radial-gradient(ellipse_at_bottom_right,theme(colors.green.200/20),transparent_60%)]" />
 
       {/* Close Game Button */}
-      <CloseGame />
+      <CloseApp />
 
       {/* MAIN MENU */}
       {screen === "main-menu" && <MainMenu onPlay={handlePlay} />}

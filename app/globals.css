@@ -130,7 +130,7 @@ button {
 
 /* CUSTOM TAILWIND CSS */
 .wrapper {
-  @apply flex items-center justify-center w-full min-h-[100vh] mt-[94px] py-16;
+  @apply flex items-center justify-center w-full min-h-[100vh] mt-14 sm:mt-16 md:mt-20 py-16;
 }
 .content {
   @apply w-[900px] max-w-[90%];
@@ -169,5 +169,8 @@ button {
   hover:after:scale-x-[0.5];
 }
 .main-btn {
-  @apply inline-block bg-main font-medium text-white md:text-base sm:text-sm text-xs md:mt-6 sm:mt-4 mt-2 md:py-3 py-2 md:px-5 sm:px-4 px-3 border-2 border-main rounded-[10px] hover:bg-transparent hover:text-main;
+  @apply inline-block bg-main font-medium text-white md:text-base sm:text-sm text-xs md:mt-6 sm:mt-4 mt-2 md:py-3 py-2 md:px-5 sm:px-4 px-3 border-2 border-main rounded-[10px] hover:bg-transparent hover:text-main transition-all;
+}
+.projects-filter {
+  @apply absolute top-full left-0 flex flex-col w-full h-full z-9;
 }

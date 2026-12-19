@@ -19,6 +19,9 @@
     "react-dom": "^19.0.0",
     "swiper": "^12.1.2"
   },
+  "overrides": {
+    "postcss": "^8.5.23"
+  },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import CloseGame from "@/components/CloseGame";
+import CloseGame from "@/components/CloseApp";
 
 type ColorMode = "hex" | "primary";
 

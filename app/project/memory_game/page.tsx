@@ -10,7 +10,7 @@ import { faInstagram, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 
 import { useMemoryGame } from "@/hooks/useMemoryGame";
 import GameBoard from "@/components/memoryGame/GameBoard";
-import CloseGame from "@/components/CloseGame";
+import CloseGame from "@/components/CloseApp";
 
 export default function MemoryGame() {
   const {

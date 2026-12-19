@@ -5,7 +5,7 @@ import GameMenu from "@/components/ticTacToe/GameMenu";
 import GameBoard from "@/components/ticTacToe/GameBoard";
 import GameResult from "@/components/ticTacToe/GameResult";
 import ScoreBoard from "@/components/ticTacToe/ScoreBoard";
-import CloseGame from "@/components/CloseGame";
+import CloseGame from "@/components/CloseApp";
 
 export default function TicTacToe() {
   const {
