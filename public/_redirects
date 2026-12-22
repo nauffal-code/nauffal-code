@@ -1,0 +1,13 @@
+# Legacy route redirects (preserved 301s from previous portfolio URLs)
+/work /projects 301
+/about /experience 301
+/project/wedInv_1/wedInv_1 /invitations/1 301
+/project/wedInv_2/wedInv_2 /invitations/2 301
+/project/tictactoe /sandbox/tictactoe 301
+/project/snake_game /sandbox/snake 301
+/project/memory_game /sandbox/memory 301
+/project/color_flipper /sandbox/color-flipper 301
+/project/grocery_bud /sandbox/grocery-bud 301
+
+# SPA client-side routing fallback
+/* /index.html 200
